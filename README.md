@@ -35,3 +35,7 @@ Add to `claude_desktop_config.json`:
 ```bash
 python3 waka_time.py list-projects
 ```
+
+## License
+
+MIT — see [LICENSE](LICENSE).
