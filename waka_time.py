@@ -24,7 +24,7 @@ console = Console(file=io.StringIO() if _is_mcp_mode else sys.stdout, quiet=_is_
 # MCP Server support (optional)
 MCP_AVAILABLE = False
 try:
-    from mcp.server.fastmcp import FastMCP
+    from mcp.server.mcpserver import MCPServer
     MCP_AVAILABLE = True
 except ImportError:
     pass
@@ -201,7 +201,7 @@ def list_projects():
 
 # MCP Server Implementation
 if MCP_AVAILABLE:
-    mcp = FastMCP("Waka MCP")
+    mcp = MCPServer("Waka MCP")
 
     @mcp.tool()
     def list_waka_projects(include_inactive: bool = False) -> List[Dict[str, Any]]:
@@ -318,7 +318,7 @@ if MCP_AVAILABLE:
 def run_mcp_server():
     """Run as MCP server"""
     if not MCP_AVAILABLE:
-        console.print("[red]Error: fastmcp not installed. Install with: pip install mcp[/red]")
+        console.print("[red]Error: mcp not installed. Install with: pip install 'mcp>=2.3,<3'[/red]")
         sys.exit(1)
 
     # Don't print to stdout - interferes with MCP JSON-RPC protocol
